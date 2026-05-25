@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>斗罗大陆2·绝世唐门 · 专属模拟器</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0a1f2f;
+      font-family: 'Segoe UI', 'Noto Serif SC', '楷体', 'KaiTi', '华文楷体', 'STKaiti', '宋体', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+      background-image: radial-gradient(circle at 20% 10%, #1e4b5e, #04121c);
+    }
+    .simulator-container {
+      max-width: 500px;
+      width: 100%;
+      background: rgba(12, 27, 40, 0.85);
+      backdrop-filter: blur(18px);
+      border: 2px solid #b89b5b;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(210, 180, 100, 0.3);
+      border-radius: 2.5rem;
+      padding: 1.5rem 1.2rem;
+      color: #efe6d7;
+      transition: all 0.3s;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #f7e5b3;
+      text-shadow: 0 0 12px #b67e2e, 0 0 25px #5f3b1c;
+      margin-bottom: 0.3rem;
+      font-family: "华文楷体", "KaiTi", "楷体", serif;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #c9ad7a;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px dashed #7a6a4b;
+      padding-bottom: 0.7rem;
+      letter-spacing: 2px;
+    }
+    .section-title {
+      font-weight: bold;
+      color: #e6c384;
+      margin: 1.2rem 0 0.6rem;
+      font-size: 1.1rem;
+      border-left: 5px solid #c99a2e;
+      padding-left: 0.7rem;
+      background: linear-gradient(to right, rgba(180, 130, 40, 0.2), transparent);
+    }
+    .custom-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid #5e4e32;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .input-row label {
+      font-weight: 600;
+      color: #ddc7a2;
+      min-width: 60px;
+    }
+    input, select {
+      background: #1e2f3c;
+      border: 1px solid #aa8b5e;
+      border-radius: 2rem;
+      padding: 0.6rem 1rem;
+      color: #f5e7cf;
+      font-weight: 500;
+      font-size: 0.95rem;
+      outline: none;
+      flex: 1;
+      background: rgba(20, 35, 45, 0.9);
+      transition: 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: #e2b34b;
+      box-shadow: 0 0 12px #b8862c;
+    }
+    .random-box {
+      background: #1b2b33;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin-top: 0.8rem;
+      border: 1px solid #6f5a3a;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      border-bottom: 1px dotted #52452e;
+      padding-bottom: 0.3rem;
+    }
+    .stat-value {
+      font-weight: 700;
+      color: #f3cd81;
+      text-shadow: 0 0 5px #b27a2c;
+    }
+    button {
+      background: #c99a2e;
+      border: none;
+      color: #0b1a21;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 3rem;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #e2bc6a 0%, #b47d2c 100%);
+      box-shadow: 0 6px 0 #5c3b14, 0 10px 15px rgba(0,0,0,0.5);
+      border: 1px solid #f9e08c;
+      transition: 0.1s linear;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: "楷体", "KaiTi", serif;
+    }
+    button:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #4b2e0e, 0 5px 12px black;
+    }
+    .rules-reminder {
+      background: #1d2a2e;
+      border-radius: 1rem;
+      padding: 0.9rem;
+      font-size: 0.8rem;
+      color: #c2af8b;
+      border: 1px solid #5e523b;
+      margin: 1rem 0 0.4rem;
+      line-height: 1.5;
+    }
+    .locked-cp {
+      color: #e6b863;
+      font-weight: 600;
+    }
+    .warning-text {
+      color: #d49b5c;
+      font-style: italic;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #7e8a7f;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="simulator-container">
+  <h1>绝世唐门·模拟器</h1>
+  <div class="subtitle">🔒 原著感情线绝对锁死 · 专属武魂觉醒</div>
+
+  <!-- 玩家自定义区 -->
+  <div class="custom-group">
+    <div class="input-row">
+      <label>📜 姓名</label>
+      <input type="text" id="playerName" placeholder="输入魂师姓名" value="唐雅静">
+    </div>
+    <div class="input-row">
+      <label>⚤ 性别</label>
+      <select id="playerGender">
+        <option value="女" selected>女</option>
+        <option value="男">男</option>
+        <option value="无性别(特殊形态)">无性别·魂灵态</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 随机生成展示区 -->
+  <div class="section-title">✨ 先天魂力·随机武魂</div>
+  <div class="random-box" id="randomStats">
+    <div class="stat-line"><span>🌀 先天魂力</span> <span class="stat-value" id="soulPowerDisplay">—</span></div>
+    <div class="stat-line"><span>⚔️ 初始武魂</span> <span class="stat-value" id="martialSoulDisplay">—</span></div>
+    <div class="stat-line"><span>🏷️ 武魂品级</span> <span class="stat-value" id="soulQualityDisplay">—</span></div>
+    <div class="stat-line"><span>🎭 初始身份</span> <span class="stat-value" id="identityDisplay">—</span></div>
+    <div class="stat-line"><span>🌟 天赋倾向</span> <span class="stat-value" id="talentDisplay">—</span></div>
+  </div>
+
+  <button id="randomizeBtn">🔮 重新随机 · 武魂觉醒</button>
+
+  <!-- 核心限制声明（不可违背） -->
+  <div class="rules-reminder">
+    <p>🛡️ <span class="locked-cp">【原著感情线绝对锁死】</span>霍雨浩&王冬儿(唐舞桐) 永恒唯一。</p>
+    <p>💠 贝贝&唐雅 · 徐三石&江楠楠 等全员锁死。</p>
+    <p>🐉 王秋儿/橘子/雪帝等严格遵循原著宿命，<span class="warning-text">无篡改、无上位。</span></p>
+    <p>⚖️ 玩家作为平行新生代魂师，独立成长，不介入主角CP。</p>
+  </div>
+  <div class="footer-note">
+    📖 完全对标《斗罗大陆II绝世唐门》· 尊重所有原著设定
+  </div>
+</div>
+
+<script>
+  // ---------- 世界观固定随机池（完全符合绝世唐门）----------
+  // 武魂池：涵盖器武魂、兽武魂、变异、稀有。无超规格创世武魂
+  const MARTIAL_SOUL_POOL = [
+    { name: "青焰刀", quality: "精良", type: "器武魂" },
+    { name: "玄水藤", quality: "普通", type: "器武魂" },
+    { name: "金刚熊", quality: "精良", type: "兽武魂" },
+    { name: "风灵鸟", quality: "普通", type: "兽武魂" },
+    { name: "暗影针", quality: "精良", type: "器武魂" },
+    { name: "赤炎狮", quality: "稀有", type: "兽武魂" },
+    { name: "冰霜长矛", quality: "稀有", type: "器武魂" },
+    { name: "碧鳞蛇", quality: "精良", type: "兽武魂" },
+    { name: "曜日盾", quality: "精良", type: "器武魂" },
+    { name: "鬼藤", quality: "普通", type: "器武魂" },
+    { name: "银月狼", quality: "稀有", type: "兽武魂" },
+    { name: "雷纹剑", quality: "极品", type: "器武魂" },
+    { name: "幻蝶", quality: "稀有", type: "兽武魂" },
+    { name: "震地锤", quality: "精良", type: "器武魂" },
+    { name: "极光隼", quality: "极品", type: "兽武魂" },
+    { name: "星辰书卷", quality: "变异·稀有", type: "器武魂" },
+    { name: "黑岩龟", quality: "精良", type: "兽武魂" },
+    { name: "血纹藤", quality: "变异·精良", type: "器武魂" },
+    { name: "冰晶凤凰(幼体虚影)", quality: "极品·极致冰属性", type: "兽武魂" },
+    { name: "圣光权杖", quality: "极品", type: "器武魂" },
+    { name: "幽冥灵猫", quality: "稀有", type: "兽武魂" },
+    { name: "大地之熊", quality: "精良", type: "兽武魂" }
+  ];
+
+  // 身份池
+  const IDENTITY_POOL = [
+    "平民魂师", "贵族旁支", "孤儿", "史莱克学院预备生", "小镇天才", 
+    "没落魂师家族后裔", "流浪魂师", "日月帝国边境居民", "唐门附属家族子弟"
+  ];
+
+  // 天赋倾向(轻微buff，无逆天)
+  const TALENT_POOL = [
+    "精神力强", "魂力精纯", "亲和魂兽", "适配魂导师", "强韧体魄",
+    "敏锐感知", "元素共鸣", "夜视天赋", "快速恢复"
+  ];
+
+  // 当前玩家数据存储
+  let currentPlayerData = {
+    name: "唐雅静",
+    gender: "女",
+    innateSoulPower: 5,
+    martialSoul: "青焰刀",
+    soulQuality: "精良",
+    identity: "平民魂师",
+    talent: "精神力强"
+  };
+
+  // DOM元素
+  const nameInput = document.getElementById('playerName');
+  const genderSelect = document.getElementById('playerGender');
+  const soulPowerDisplay = document.getElementById('soulPowerDisplay');
+  const martialSoulDisplay = document.getElementById('martialSoulDisplay');
+  const soulQualityDisplay = document.getElementById('soulQualityDisplay');
+  const identityDisplay = document.getElementById('identityDisplay');
+  const talentDisplay = document.getElementById('talentDisplay');
+  const randomizeBtn = document.getElementById('randomizeBtn');
+
+  // ---------- 工具函数：随机整数 ----------
+  function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // ---------- 随机生成先天魂力(1-10级，10级满魂力稀有) ----------
+  function generateInnateSoulPower() {
+    // 完全随机1-10，概率均衡，10级满魂力自然低概率（符合设定）
+    return getRandomInt(1, 10);
+  }
+
+  // ---------- 随机武魂(从池中抽取) ----------
+  function getRandomMartialSoul() {
+    const randomIndex = Math.floor(Math.random() * MARTIAL_SOUL_POOL.length);
+    return { ...MARTIAL_SOUL_POOL[randomIndex] }; // 返回副本
+  }
+
+  // ---------- 随机身份 ----------
+  function getRandomIdentity() {
+    return IDENTITY_POOL[Math.floor(Math.random() * IDENTITY_POOL.length)];
+  }
+
+  // ---------- 随机天赋 ----------
+  function getRandomTalent() {
+    return TALENT_POOL[Math.floor(Math.random() * TALENT_POOL.length)];
+  }
+
+  // ---------- 完整随机生成玩家数据（保留自定义姓名性别）----------
+  function generateFullRandomData() {
+    const innatePower = generateInnateSoulPower();
+    const martialSoulObj = getRandomMartialSoul();
+    const identity = getRandomIdentity();
+    const talent = getRandomTalent();
+
+    // 更新currentPlayerData，但保留姓名性别由输入框决定
+    currentPlayerData.innateSoulPower = innatePower;
+    currentPlayerData.martialSoul = martialSoulObj.name;
+    currentPlayerData.soulQuality = martialSoulObj.quality;
+    currentPlayerData.identity = identity;
+    currentPlayerData.talent = talent;
+    
+    // 同步姓名性别从输入组件
+    currentPlayerData.name = nameInput.value.trim() || "无名魂师";
+    currentPlayerData.gender = genderSelect.value;
+  }
+
+  // ---------- 刷新UI显示 ----------
+  function updateUI() {
+    soulPowerDisplay.textContent = `${currentPlayerData.innateSoulPower} 级 ${currentPlayerData.innateSoulPower === 10 ? '🔥先天满魂力' : ''}`;
+    martialSoulDisplay.textContent = currentPlayerData.martialSoul;
+    soulQualityDisplay.textContent = currentPlayerData.soulQuality;
+    identityDisplay.textContent = currentPlayerData.identity;
+    talentDisplay.textContent = currentPlayerData.talent;
+    
+    // 同时确保输入框显示当前姓名性别
+    nameInput.value = currentPlayerData.name;
+    genderSelect.value = currentPlayerData.gender;
+  }
+
+  // ---------- 执行随机并刷新 ----------
+  function randomizeAndRefresh() {
+    // 从输入框读取最新自定义信息
+    const customName = nameInput.value.trim();
+    const customGender = genderSelect.value;
+    
+    // 如果姓名为空，给一个默认临时名
+    if (customName === "") {
+      currentPlayerData.name = "佚名魂师";
+    } else {
+      currentPlayerData.name = customName;
+    }
+    currentPlayerData.gender = customGender;
+    
+    // 生成其他随机项
+    const innatePower = generateInnateSoulPower();
+    const martialSoulObj = getRandomMartialSoul();
+    const identity = getRandomIdentity();
+    const talent = getRandomTalent();
+    
+    currentPlayerData.innateSoulPower = innatePower;
+    currentPlayerData.martialSoul = martialSoulObj.name;
+    currentPlayerData.soulQuality = martialSoulObj.quality;
+    currentPlayerData.identity = identity;
+    currentPlayerData.talent = talent;
+    
+    updateUI();
+    
+    // 轻微触感反馈（控制台记录，遵守规则）
+    console.log(`[绝世唐门模拟器] 武魂觉醒：${currentPlayerData.name} | 武魂:${currentPlayerData.martialSoul} | 魂力:${currentPlayerData.innateSoulPower}级`);
+    console.log("原著CP锁死：霍雨浩&王冬儿(唐舞桐) 永恒不变。");
+  }
+
+  // ---------- 初始化加载 & 事件绑定 ----------
+  function initializeSimulator() {
+    // 设置默认姓名性别
+    nameInput.value = currentPlayerData.name;
+    genderSelect.value = currentPlayerData.gender;
+    
+    // 首次随机生成其余属性
+    const innatePower = generateInnateSoulPower();
+    const martialSoulObj = getRandomMartialSoul();
+    const identity = getRandomIdentity();
+    const talent = getRandomTalent();
+    
+    currentPlayerData.innateSoulPower = innatePower;
+    currentPlayerData.martialSoul = martialSoulObj.name;
+    currentPlayerData.soulQuality = martialSoulObj.quality;
+    currentPlayerData.identity = identity;
+    currentPlayerData.talent = talent;
+    
+    updateUI();
+    
+    // 随机按钮监听
+    randomizeBtn.addEventListener('click', randomizeAndRefresh);
+    
+    // 当姓名或性别手动修改时，自动同步到currentPlayerData（但不会自动随机武魂）
+    nameInput.addEventListener('input', function(e) {
+      const newName = e.target.value.trim();
+      if (newName !== "") {
+        currentPlayerData.name = newName;
+      } else {
+        currentPlayerData.name = "无名魂师";
+      }
+      // 仅更新显示中的名字（不改变其他随机项）
+      // 我们也可以简单重新显示，但为了不覆盖，仅局部更新名字显示？我们直接调用updateUI会覆盖显示值，但没问题。
+      // 但是updateUI会使用currentPlayerData，所以同步即可。
+      updateUI();
+    });
+    
+    genderSelect.addEventListener('change', function(e) {
+      currentPlayerData.gender = e.target.value;
+      updateUI();
+    });
+    
+    // 附加说明：完全遵循原著规则，无任何篡改感情线。
+    console.log("✅ 斗罗大陆2绝世唐门模拟器已启动。核心规则：原著CP绝对锁死，人设零OOC。");
+  }
+
+  // 启动一切
+  window.addEventListener('DOMContentLoaded', initializeSimulator);
+</script>
+
+</body>
+</html>
